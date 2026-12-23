@@ -126,6 +126,9 @@ Agent-Version“.
   CONCITO auf Englisch.
 - Seit Dezember 2026 gibt es AGRIBALYSE 4.0 [7]; diese Auswertung nutzt wie
   in der Aufgabe vorgegeben Version 3.2.
+- Die Werte sind auf drei Nachkommastellen gerundet; CONCITO zeigt online
+  sechs (z. B. 45,426534 → 45,427). AGRIBALYSE hat in der Datei drei
+  signifikante Stellen (35.7), „35.700“ ist also nicht genauer.
 
 ---
 
@@ -228,6 +231,9 @@ all values myself. Both states are separate in the git history: "Agent-Version
   for CONCITO.
 - AGRIBALYSE 4.0 was released in December 2026 [7]; this analysis uses
   version 3.2, as the task specifies.
+- Values are rounded to three decimals; CONCITO shows six online (e.g.
+  45.426534 → 45.427). AGRIBALYSE stores three significant digits (35.7), so
+  "35.700" is not more precise.
 
 ---
 
