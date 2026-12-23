@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(data/*.csv)",
+      "Edit(data/*.xlsx)",
+      "Bash(git commit *)",
+      "Bash(git push *)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path // empty'); case \"$f\" in *.py) ;; *) exit 0;; esac; py=\"$CLAUDE_PROJECT_DIR/.venv/bin/python\"; [ -x \"$py\" ] && \"$py\" -c 'import flake8' 2>/dev/null || exit 0; out=$(\"$py\" -m flake8 \"$f\") || { echo \"flake8 found issues in $f:\" >&2; echo \"$out\" >&2; exit 2; }",
+            "timeout": 30,
+            "statusMessage": "flake8"
+          }
+        ]
+      }
+    ]
+  }
+}
